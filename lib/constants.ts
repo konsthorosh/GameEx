@@ -6,6 +6,7 @@ export const APP_DESCRIPTION =
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/catalog", label: "Catalog" },
+  { href: "/map", label: "Map" },
   { href: "/exchange", label: "Exchange" },
   { href: "/profile", label: "Profile" },
 ] as const;

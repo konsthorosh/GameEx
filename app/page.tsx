@@ -2,7 +2,11 @@ import Link from "next/link";
 
 import { GameCard } from "@/components/GameCard";
 import { APP_DESCRIPTION, APP_NAME } from "@/lib/constants";
-import { SAMPLE_GAMES } from "@/lib/sample-data";
+import {
+  SAMPLE_LISTINGS,
+  listingDistanceKm,
+  publicLocationCentroid,
+} from "@/lib/sample-data";
 
 const FEATURES = [
   {
@@ -23,6 +27,11 @@ const FEATURES = [
 ];
 
 export default function Home() {
+  const reference = publicLocationCentroid();
+  const recent = [...SAMPLE_LISTINGS]
+    .sort((a, b) => b.copy.listedAt.localeCompare(a.copy.listedAt))
+    .slice(0, 4);
+
   return (
     <div className="flex flex-col gap-16 py-12">
       <section className="flex flex-col items-start gap-6">
@@ -44,10 +53,10 @@ export default function Home() {
             Browse the catalogue
           </Link>
           <Link
-            href="/exchange"
+            href="/map"
             className="rounded-lg border border-zinc-300 px-5 py-3 text-sm font-semibold text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800"
           >
-            Start an exchange
+            Find copies near you
           </Link>
         </div>
       </section>
@@ -81,8 +90,14 @@ export default function Home() {
           </Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SAMPLE_GAMES.map((game) => (
-            <GameCard key={game.id} game={game} />
+          {recent.map((listing) => (
+            <GameCard
+              key={listing.copy.id}
+              game={listing.game}
+              copy={listing.copy}
+              ownerCity={listing.owner?.city}
+              distanceKm={listingDistanceKm(listing, reference)}
+            />
           ))}
         </div>
       </section>
