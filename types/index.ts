@@ -6,16 +6,12 @@ export type Platform =
   | "Nintendo Switch"
   | "PC";
 
-export type GameCondition = "new" | "like_new" | "good" | "fair";
+export type GameCondition = "new" | "like_new" | "good" | "fair" | "poor";
 
 export type ListingStatus = "available" | "reserved" | "exchanged";
 
 export type ExchangeRequestStatus =
-  | "pending"
-  | "accepted"
-  | "rejected"
-  | "completed"
-  | "cancelled";
+  "pending" | "accepted" | "rejected" | "completed" | "cancelled";
 
 export interface User {
   id: string;

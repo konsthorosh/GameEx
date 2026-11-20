@@ -19,6 +19,7 @@ export const CONDITIONS: GameCondition[] = [
   "like_new",
   "good",
   "fair",
+  "poor",
 ];
 
 /** Search radii offered on the map page, in kilometres. */
@@ -48,6 +49,7 @@ export function conditionVariant(
     case "good":
       return "neutral";
     case "fair":
+    case "poor":
       return "warning";
   }
 }

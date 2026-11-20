@@ -1,3 +1,4 @@
+export { AddGameModal, type AddGameData } from "@/components/AddGameModal";
 export { Badge } from "@/components/Badge";
 export { Combobox, type ComboboxOption } from "@/components/Combobox";
 export { Container } from "@/components/Container";
