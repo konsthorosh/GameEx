@@ -34,8 +34,14 @@ export function AddGameForm() {
       aria-label="Add a game copy"
     >
       <label className="flex flex-col gap-1.5 text-sm">
-        <span className="font-medium text-zinc-700 dark:text-zinc-200">Game</span>
-        <select name="gameId" className={INPUT_CLASS} defaultValue={SAMPLE_GAMES[0]?.id}>
+        <span className="font-medium text-zinc-700 dark:text-zinc-200">
+          Game
+        </span>
+        <select
+          name="gameId"
+          className={INPUT_CLASS}
+          defaultValue={SAMPLE_GAMES[0]?.id}
+        >
           {SAMPLE_GAMES.map((game) => (
             <option key={game.id} value={game.id}>
               {game.title}
@@ -48,7 +54,11 @@ export function AddGameForm() {
         <span className="font-medium text-zinc-700 dark:text-zinc-200">
           Platform
         </span>
-        <select name="platform" className={INPUT_CLASS} defaultValue={PLATFORMS[0]}>
+        <select
+          name="platform"
+          className={INPUT_CLASS}
+          defaultValue={PLATFORMS[0]}
+        >
           {PLATFORMS.map((platform) => (
             <option key={platform} value={platform}>
               {platform}
@@ -61,7 +71,11 @@ export function AddGameForm() {
         <span className="font-medium text-zinc-700 dark:text-zinc-200">
           Condition
         </span>
-        <select name="condition" className={INPUT_CLASS} defaultValue={CONDITIONS[0]}>
+        <select
+          name="condition"
+          className={INPUT_CLASS}
+          defaultValue={CONDITIONS[0]}
+        >
           {CONDITIONS.map((condition) => (
             <option key={condition} value={condition}>
               {conditionLabel(condition)}

@@ -32,7 +32,11 @@ export function SettingsForm({ initialProfile }: SettingsFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2" aria-label="Profile settings">
+    <form
+      onSubmit={handleSubmit}
+      className="grid gap-5 sm:grid-cols-2"
+      aria-label="Profile settings"
+    >
       <label className="flex flex-col gap-1.5 text-sm">
         <span className="font-medium text-zinc-700 dark:text-zinc-200">
           Display name
@@ -56,13 +60,26 @@ export function SettingsForm({ initialProfile }: SettingsFormProps) {
       </label>
 
       <label className="flex flex-col gap-1.5 text-sm sm:col-span-2">
-        <span className="font-medium text-zinc-700 dark:text-zinc-200">Bio</span>
-        <textarea name="bio" rows={3} defaultValue={initialProfile.bio} className={INPUT_CLASS} />
+        <span className="font-medium text-zinc-700 dark:text-zinc-200">
+          Bio
+        </span>
+        <textarea
+          name="bio"
+          rows={3}
+          defaultValue={initialProfile.bio}
+          className={INPUT_CLASS}
+        />
       </label>
 
       <label className="flex flex-col gap-1.5 text-sm">
-        <span className="font-medium text-zinc-700 dark:text-zinc-200">City</span>
-        <input name="city" defaultValue={initialProfile.city} className={INPUT_CLASS} />
+        <span className="font-medium text-zinc-700 dark:text-zinc-200">
+          City
+        </span>
+        <input
+          name="city"
+          defaultValue={initialProfile.city}
+          className={INPUT_CLASS}
+        />
       </label>
 
       <label className="flex flex-col gap-1.5 text-sm">

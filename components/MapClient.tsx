@@ -26,7 +26,9 @@ export function MapClient({
   reference,
   radiiKm = DEFAULT_RADII_KM,
 }: MapClientProps) {
-  const [radiusKm, setRadiusKm] = useState<number>(radiiKm[0] ?? DEFAULT_RADII_KM[0]);
+  const [radiusKm, setRadiusKm] = useState<number>(
+    radiiKm[0] ?? DEFAULT_RADII_KM[0],
+  );
 
   const nearby: NearbyListing[] = listings
     .map((listing) => {
@@ -65,7 +67,11 @@ export function MapClient({
             {reference.label}
           </span>
         </p>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Search radius">
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Search radius"
+        >
           {radiiKm.map((radius) => (
             <button
               key={radius}

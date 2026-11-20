@@ -21,12 +21,7 @@ interface GameCardProps {
   distanceKm?: number;
 }
 
-export function GameCard({
-  game,
-  copy,
-  ownerCity,
-  distanceKm,
-}: GameCardProps) {
+export function GameCard({ game, copy, ownerCity, distanceKm }: GameCardProps) {
   const location =
     ownerCity || distanceKm !== undefined
       ? [ownerCity, distanceKm !== undefined && formatDistance(distanceKm)]
@@ -76,7 +71,9 @@ export function GameCard({
               </p>
             ) : null}
           </div>
-          <Badge variant={listingStatusVariant(copy.status)}>{copy.status}</Badge>
+          <Badge variant={listingStatusVariant(copy.status)}>
+            {copy.status}
+          </Badge>
         </div>
 
         {location ? (
