@@ -1,9 +1,4 @@
-import type {
-  ExchangeRequest,
-  Game,
-  UserGameCopy,
-  UserProfile,
-} from "@/types";
+import type { ExchangeRequest, Game, UserGameCopy, UserProfile } from "@/types";
 
 import { haversineKm } from "@/lib/utils";
 
@@ -20,6 +15,8 @@ export const SAMPLE_GAMES: Game[] = [
     platform: "PlayStation 5",
     genre: "RPG",
     releaseYear: 2015,
+    coverUrl:
+      "https://placehold.co/300x400/indigo/white?text=The%20Witcher%203",
     description:
       "Both expansions included. The definitive version of the open-world witcher saga.",
     averageMarketPrice: 29.99,
@@ -30,6 +27,8 @@ export const SAMPLE_GAMES: Game[] = [
     platform: "Xbox Series X|S",
     genre: "Racing",
     releaseYear: 2021,
+    coverUrl:
+      "https://placehold.co/300x400/indigo/white?text=Forza%20Horizon%205",
     description: "Open-world racing across a stylised Mexico.",
     averageMarketPrice: 39.99,
   },
@@ -39,6 +38,7 @@ export const SAMPLE_GAMES: Game[] = [
     platform: "Nintendo Switch",
     genre: "Adventure",
     releaseYear: 2023,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Zelda%20TOTK",
     description: "Sequel to Breath of the Wild, with vertical exploration.",
     averageMarketPrice: 54.99,
   },
@@ -48,8 +48,122 @@ export const SAMPLE_GAMES: Game[] = [
     platform: "PlayStation 4",
     genre: "Action",
     releaseYear: 2022,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Elden%20Ring",
     description: "FromSoftware's open-world action RPG.",
     averageMarketPrice: 34.99,
+  },
+  {
+    id: "g-005",
+    title: "EA Sports FC 24",
+    platform: "PlayStation 5",
+    genre: "Sports",
+    releaseYear: 2023,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=EA%20FC%2024",
+    description: "The latest season of the world's game, with HyperMotion V.",
+    averageMarketPrice: 49.99,
+  },
+  {
+    id: "g-006",
+    title: "God of War Ragnarök",
+    platform: "PlayStation 5",
+    genre: "Action",
+    releaseYear: 2022,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=God%20of%20War",
+    description: "Kratos and Atreus face the end of the Norse saga.",
+    averageMarketPrice: 44.99,
+  },
+  {
+    id: "g-007",
+    title: "Marvel's Spider-Man 2",
+    platform: "PlayStation 5",
+    genre: "Action",
+    releaseYear: 2023,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Spider-Man%202",
+    description: "Two Spider-Men, one symbiote threat across New York.",
+    averageMarketPrice: 49.99,
+  },
+  {
+    id: "g-008",
+    title: "Halo Infinite",
+    platform: "Xbox Series X|S",
+    genre: "Shooter",
+    releaseYear: 2021,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Halo%20Infinite",
+    description:
+      "Master Chief returns to Zeta Halo in the biggest campaign yet.",
+    averageMarketPrice: 29.99,
+  },
+  {
+    id: "g-009",
+    title: "Super Mario Bros. Wonder",
+    platform: "Nintendo Switch",
+    genre: "Platformer",
+    releaseYear: 2023,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Mario%20Wonder",
+    description: "Side-scrolling Mario with reality-bending Wonder Flowers.",
+    averageMarketPrice: 44.99,
+  },
+  {
+    id: "g-010",
+    title: "Gran Turismo 7",
+    platform: "PlayStation 5",
+    genre: "Racing",
+    releaseYear: 2022,
+    coverUrl:
+      "https://placehold.co/300x400/indigo/white?text=Gran%20Turismo%207",
+    description: "The return of the classic simulation racing series.",
+    averageMarketPrice: 39.99,
+  },
+  {
+    id: "g-011",
+    title: "Red Dead Redemption 2",
+    platform: "Xbox One",
+    genre: "Action",
+    releaseYear: 2018,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Red%20Dead%202",
+    description: "Arthur Morgan and the Van der Linde gang in the dying West.",
+    averageMarketPrice: 24.99,
+  },
+  {
+    id: "g-012",
+    title: "FIFA 23",
+    platform: "PlayStation 4",
+    genre: "Sports",
+    releaseYear: 2022,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=FIFA%2023",
+    description: "The last FIFA-branded football title, with World Cup modes.",
+    averageMarketPrice: 19.99,
+  },
+  {
+    id: "g-013",
+    title: "Baldur's Gate 3",
+    platform: "PlayStation 5",
+    genre: "RPG",
+    releaseYear: 2023,
+    coverUrl:
+      "https://placehold.co/300x400/indigo/white?text=Baldurs%20Gate%203",
+    description: "A sprawling D&D RPG built on choice and dice.",
+    averageMarketPrice: 44.99,
+  },
+  {
+    id: "g-014",
+    title: "Mario Kart 8 Deluxe",
+    platform: "Nintendo Switch",
+    genre: "Racing",
+    releaseYear: 2017,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Mario%20Kart%208",
+    description: "The definitive kart racer, with every track unlocked.",
+    averageMarketPrice: 44.99,
+  },
+  {
+    id: "g-015",
+    title: "Starfield",
+    platform: "Xbox Series X|S",
+    genre: "RPG",
+    releaseYear: 2023,
+    coverUrl: "https://placehold.co/300x400/indigo/white?text=Starfield",
+    description: "Bethesda's first new universe in 25 years, among the stars.",
+    averageMarketPrice: 49.99,
   },
 ];
 
@@ -247,7 +361,11 @@ export function listingDistanceKm(
 ): number | undefined {
   const { owner } = listing;
 
-  if (!owner?.isPublicLocation || owner.latitude === undefined || owner.longitude === undefined) {
+  if (
+    !owner?.isPublicLocation ||
+    owner.latitude === undefined ||
+    owner.longitude === undefined
+  ) {
     return undefined;
   }
 
@@ -277,8 +395,10 @@ export function publicLocationCentroid(): {
 
   return {
     latitude:
-      publicProfiles.reduce((sum, profile) => sum + (profile.latitude ?? 0), 0) /
-      publicProfiles.length,
+      publicProfiles.reduce(
+        (sum, profile) => sum + (profile.latitude ?? 0),
+        0,
+      ) / publicProfiles.length,
     longitude:
       publicProfiles.reduce(
         (sum, profile) => sum + (profile.longitude ?? 0),
