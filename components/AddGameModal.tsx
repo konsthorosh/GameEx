@@ -18,7 +18,6 @@ export interface AddGameData {
   hasBox: boolean;
   hasManual: boolean;
   price?: number;
-  showOnMap: boolean;
   photos: string[];
   notes?: string;
 }
@@ -39,7 +38,6 @@ interface FormState {
   hasBox: boolean;
   hasManual: boolean;
   price: string;
-  showOnMap: boolean;
   notes: string;
 }
 
@@ -69,7 +67,6 @@ const INITIAL_FORM: FormState = {
   hasBox: true,
   hasManual: false,
   price: "",
-  showOnMap: false,
   notes: "",
 };
 
@@ -238,7 +235,6 @@ export function AddGameModal({ isOpen, onClose, onSubmit }: AddGameModalProps) {
       hasBox: form.hasBox,
       hasManual: form.hasManual,
       price: price === "" ? undefined : Number(price),
-      showOnMap: form.showOnMap,
       photos: [],
       notes: form.notes.trim() === "" ? undefined : form.notes.trim(),
     });
@@ -425,15 +421,6 @@ export function AddGameModal({ isOpen, onClose, onSubmit }: AddGameModalProps) {
             ) : null}
           </div>
 
-          <label className="flex items-start gap-2 text-sm text-zinc-700 dark:text-zinc-200">
-            <input
-              type="checkbox"
-              checked={form.showOnMap}
-              onChange={(event) => update("showOnMap", event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-zinc-300"
-            />
-            Показать мою локацию на карте (в радиусе 1 км)
-          </label>
 
           <div className="flex flex-col gap-2">
             <span className={LABEL_CLASS}>Фотографии</span>

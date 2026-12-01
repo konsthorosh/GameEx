@@ -19,7 +19,6 @@ interface MyGame {
   price: number;
   hasBox: boolean;
   hasManual: boolean;
-  isLocationPublic: boolean;
 }
 
 interface WishlistItem {
@@ -62,7 +61,6 @@ const INITIAL_GAMES: MyGame[] = [
     price: 2500,
     hasBox: true,
     hasManual: true,
-    isLocationPublic: true,
   },
   {
     id: "mg-002",
@@ -72,7 +70,6 @@ const INITIAL_GAMES: MyGame[] = [
     price: 3000,
     hasBox: true,
     hasManual: false,
-    isLocationPublic: false,
   },
   {
     id: "mg-003",
@@ -82,7 +79,6 @@ const INITIAL_GAMES: MyGame[] = [
     price: 4500,
     hasBox: true,
     hasManual: true,
-    isLocationPublic: true,
   },
   {
     id: "mg-004",
@@ -92,7 +88,6 @@ const INITIAL_GAMES: MyGame[] = [
     price: 2000,
     hasBox: false,
     hasManual: false,
-    isLocationPublic: false,
   },
 ];
 
@@ -144,6 +139,7 @@ function formatRub(amount: number): string {
 
 export default function ProfilePage() {
   const [address, setAddress] = useState("");
+  const [isLocationPublic, setIsLocationPublic] = useState(false);
   const [myGames, setMyGames] = useState<MyGame[]>(INITIAL_GAMES);
   const [wishlist, setWishlist] = useState<WishlistItem[]>(INITIAL_WISHLIST);
   const [isAddGameModalOpen, setAddGameModalOpen] = useState(false);
@@ -158,11 +154,10 @@ export default function ProfilePage() {
       price: data.price ?? 0,
       hasBox: data.hasBox,
       hasManual: data.hasManual,
-      isLocationPublic: data.showOnMap,
     };
 
     setMyGames((prev) => [game, ...prev]);
-    console.log("Добавлена игра в инвентарь:", game);
+    console.log("Добавлена игра в инвентарь:", game, "isLocationPublic:", isLocationPublic);
   }
 
   function handleAddWishlist(data: WishlistData) {
@@ -247,13 +242,33 @@ export default function ProfilePage() {
           </p>
         </div>
 
-        <div className="mt-5 flex flex-col gap-1">
+        <div className="mt-5 flex flex-col gap-1.5">
           <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
             Координаты
           </span>
           <span className="text-sm text-zinc-500 dark:text-zinc-400">
             55.7558, 37.6173
           </span>
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 p-4 rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/40">
+          <label className="flex items-center gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={isLocationPublic}
+              onChange={(event) => setIsLocationPublic(event.target.checked)}
+              className="sr-only"
+            />
+            <div className={`relative h-6 w-11 rounded-full transition-colors duration-200 ${isLocationPublic ? "bg-indigo-600" : "bg-zinc-300 dark:bg-zinc-600"}`}>
+              <div className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform duration-200 ${isLocationPublic ? "translate-x-5" : ""}`}></div>
+            </div>
+            <span className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+              Показывать мое местоположение на карте для всех моих игр (в радиусе 1 км)
+            </span>
+          </label>
+          <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+            Если выключено, ваши игры будут видны в общем каталоге, но не на карте.
+          </p>
         </div>
       </section>
 
@@ -312,11 +327,6 @@ export default function ProfilePage() {
                   >
                     {CONDITION_LABELS[game.condition]}
                   </span>
-                  {game.isLocationPublic ? (
-                    <span className="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
-                      🗺️ Показано на карте
-                    </span>
-                  ) : null}
                 </div>
 
                 <p className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
