@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
 import { GameCard } from "@/components/GameCard";
-import { SAMPLE_GAMES } from "@/lib/sample-data";
+import {
+  SAMPLE_LISTINGS,
+  listingDistanceKm,
+  publicLocationCentroid,
+} from "@/lib/sample-data";
 
 export const metadata: Metadata = {
   title: "Catalog",
@@ -9,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function CatalogPage() {
+  const reference = publicLocationCentroid();
+
   return (
     <div className="flex flex-col gap-8 py-12">
       <header className="flex flex-col gap-2">
@@ -16,14 +22,20 @@ export default function CatalogPage() {
           Game catalogue
         </h1>
         <p className="text-zinc-600 dark:text-zinc-300">
-          Every game listed here is owned by a GameEx member and open to a trade
+          Every copy listed here is owned by a GameEx member and open to a trade
           proposal.
         </p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {SAMPLE_GAMES.map((game) => (
-          <GameCard key={game.id} game={game} />
+        {SAMPLE_LISTINGS.map((listing) => (
+          <GameCard
+            key={listing.copy.id}
+            game={listing.game}
+            copy={listing.copy}
+            ownerCity={listing.owner?.city}
+            distanceKm={listingDistanceKm(listing, reference)}
+          />
         ))}
       </div>
     </div>
